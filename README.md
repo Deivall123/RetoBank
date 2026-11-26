@@ -21,16 +21,18 @@ solicitud de préstamo.
    configuración JUnit.
 
 Para validar solamente el flujo de registro, ejecute
-`mvn -Dcucumber.filter.tags=@registro test`.
+`mvn '-Dcucumber.filter.tags=@registro' test`.
 
-Cada escenario crea su propio usuario aleatorio; no requiere cuentas de prueba
-preexistentes con nombre conocido. El sitio de ParaBank es un entorno público de
-demostración, por lo que su disponibilidad y provisión de cuentas dependen del
-servicio externo. En la ejecución de referencia el registro fue exitoso, pero
-ParaBank no asignó una cuenta de origen al cliente nuevo; en ese caso las
-operaciones que requieren fondos fallan con un mensaje explícito de precondición.
-Use un entorno ParaBank que aprovisione cuentas al registrar clientes para
-ejecutar la suite completa.
+El registro es un escenario independiente. Cada uno de los cuatro escenarios
+bancarios ejecuta su propio registro desde `Antecedentes`, usando datos únicos
+para mantener aislamiento y evitar depender de la sesión de otro escenario.
+Ninguno requiere cuentas de prueba preexistentes con nombre conocido. El sitio
+de ParaBank es un entorno público de demostración, por lo que su disponibilidad
+y provisión de cuentas dependen del servicio externo. En la ejecución de
+referencia el registro fue exitoso, pero ParaBank no asignó una cuenta de origen
+al cliente nuevo; en ese caso las operaciones que requieren fondos fallan con un
+mensaje explícito de precondición. Use un entorno ParaBank que aprovisione
+cuentas al registrar clientes para ejecutar la suite completa.
 
 ### Alternativa local con Docker
 
@@ -77,7 +79,8 @@ src/test/java/com/qvision/parabank/
   tasks/           Tareas Screenplay por operación de negocio
   ui/              Targets y localizadores de ParaBank
 src/test/resources/features/
-  parabank.feature  Escenarios de negocio en español
+  registro-cliente.feature       Escenario independiente de registro
+  operaciones-bancarias.feature  Escenarios bancarios con su propio registro
 ```
 
 Los escenarios comparten datos entre tareas mediante la memoria del actor
