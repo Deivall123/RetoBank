@@ -7,10 +7,6 @@ Característica: Operaciones bancarias en ParaBank
   Antecedentes:
     Dado que un cliente nuevo está registrado
 
-  @registro
-  Escenario: Registrar un usuario único
-    Entonces el usuario queda identificado en su sesión
-
   Escenario: Abrir una cuenta de ahorros y validar los saldos de origen y destino
     Cuando abre una cuenta de ahorros con depósito inicial de 100.00
     Entonces el saldo de origen disminuye y el saldo de destino aumenta por 100.00
