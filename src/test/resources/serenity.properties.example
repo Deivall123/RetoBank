@@ -1,0 +1,5 @@
+# Copie los valores necesarios a serenity.properties o use propiedades Maven.
+webdriver.driver=chrome
+webdriver.timeouts.implicitlywait=0
+serenity.browser.maximized=true
+serenity.take.screenshots=FOR_FAILURES
