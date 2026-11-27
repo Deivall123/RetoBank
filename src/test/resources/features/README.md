@@ -1,5 +1,7 @@
 # Características
 
-Los escenarios están escritos en español y cada ejecución registra un cliente
-nuevo con un nombre de usuario aleatorio. Así se evita depender de cuentas o
-datos preexistentes del entorno compartido de ParaBank.
+Los escenarios están escritos en español y se ejecutan en orden dentro de un
+solo feature. El primer escenario registra un cliente único y los cuatro
+escenarios bancarios inician sesión con ese mismo cliente. No ejecute los
+escenarios bancarios de manera individual ni en paralelo: necesitan el estado
+creado por los escenarios anteriores.

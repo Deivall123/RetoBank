@@ -27,7 +27,10 @@ public class RequestLoan implements Task {
     @Override
     public <T extends Actor> void performAs(T actor) {
         actor.attemptsTo(RequireFundingAccount.forCustomerOperations());
-        String account = com.qvision.parabank.questions.DisplayedText.of(ParaBankUi.FIRST_ACCOUNT_LINK).answeredBy(actor);
+        String account = actor.recall("initialAccountNumber");
+        if (account == null) {
+            account = com.qvision.parabank.questions.DisplayedText.of(ParaBankUi.FIRST_ACCOUNT_LINK).answeredBy(actor);
+        }
         actor.remember("loanAmount", amount);
         actor.attemptsTo(
                 Click.on(ParaBankUi.REQUEST_LOAN_LINK),

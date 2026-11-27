@@ -1,5 +1,6 @@
 package com.qvision.parabank.tasks;
 
+import com.qvision.parabank.context.SharedCustomerContext;
 import com.qvision.parabank.questions.AccountBalance;
 import com.qvision.parabank.questions.DisplayedText;
 import com.qvision.parabank.ui.ParaBankUi;
@@ -29,15 +30,18 @@ public class CreateSavingsAccount implements Task {
         if (openingDeposit.signum() <= 0) {
             throw new IllegalArgumentException("El depósito inicial debe ser mayor que cero.");
         }
-        BigDecimal sourceBalanceBefore = AccountBalance.displayedIn(ParaBankUi.FIRST_ACCOUNT_BALANCE).answeredBy(actor);
+        String sourceAccount = actor.recall("initialAccountNumber");
+        if (sourceAccount == null) {
+            sourceAccount = DisplayedText.of(ParaBankUi.FIRST_ACCOUNT_LINK).answeredBy(actor);
+        }
+        BigDecimal sourceBalanceBefore = AccountBalance.displayedIn(ParaBankUi.accountBalance(sourceAccount)).answeredBy(actor);
         if (sourceBalanceBefore.compareTo(openingDeposit) < 0) {
             throw new IllegalStateException(
-                    "Fondos insuficientes en la cuenta " + DisplayedText.of(ParaBankUi.FIRST_ACCOUNT_LINK).answeredBy(actor)
+                    "Fondos insuficientes en la cuenta " + sourceAccount
                             + ": saldo " + sourceBalanceBefore.toPlainString()
                             + ", depósito solicitado " + openingDeposit.toPlainString()
             );
         }
-        String sourceAccount = DisplayedText.of(ParaBankUi.FIRST_ACCOUNT_LINK).answeredBy(actor);
         actor.remember("sourceAccount", sourceAccount);
         actor.remember("sourceBalanceBefore", sourceBalanceBefore);
         actor.remember("openingDeposit", openingDeposit);
@@ -51,6 +55,7 @@ public class CreateSavingsAccount implements Task {
         );
         String savingsAccount = DisplayedText.of(ParaBankUi.NEW_ACCOUNT_LINK).answeredBy(actor);
         actor.remember("savingsAccount", savingsAccount);
+        SharedCustomerContext.storeSavingsAccountNumber(savingsAccount);
         actor.attemptsTo(
                 Click.on(ParaBankUi.NEW_ACCOUNT_LINK),
                 WaitUntil.the(ParaBankUi.ACCOUNT_DETAILS_BALANCE, isVisible()).forNoMoreThan(10).seconds()
@@ -61,7 +66,7 @@ public class CreateSavingsAccount implements Task {
                 Click.on(ParaBankUi.ACCOUNT_OVERVIEW_LINK),
                 WaitUntil.the(ParaBankUi.ACCOUNT_OVERVIEW, isVisible()).forNoMoreThan(10).seconds()
         );
-        actor.remember("sourceBalanceAfter", AccountBalance.displayedIn(ParaBankUi.FIRST_ACCOUNT_BALANCE).answeredBy(actor));
-        actor.remember("destinationBalanceAfter", AccountBalance.displayedIn(ParaBankUi.SECOND_ACCOUNT_BALANCE).answeredBy(actor));
+        actor.remember("sourceBalanceAfter", AccountBalance.displayedIn(ParaBankUi.accountBalance(sourceAccount)).answeredBy(actor));
+        actor.remember("destinationBalanceAfter", AccountBalance.displayedIn(ParaBankUi.accountBalance(savingsAccount)).answeredBy(actor));
     }
 }

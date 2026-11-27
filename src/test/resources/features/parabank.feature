@@ -4,22 +4,28 @@ Característica: Operaciones bancarias en ParaBank
   Quiero administrar mis cuentas y pagos
   Para comprobar que las operaciones se reflejan correctamente
 
-  Antecedentes:
+  @registro
+  Escenario: 1 - Registrar un usuario único
     Dado que un cliente nuevo está registrado
+    Entonces el usuario queda identificado en su sesión
 
-  Escenario: Abrir una cuenta de ahorros y validar los saldos de origen y destino
+  Escenario: 2 - Abrir una cuenta de ahorros y validar los saldos
+    Dado que inicio sesión con el cliente registrado
     Cuando abre una cuenta de ahorros con depósito inicial de 100.00
     Entonces el saldo de origen disminuye y el saldo de destino aumenta por 100.00
 
-  Escenario: Transferir dinero y verificar ambos saldos
-    Cuando transfiere 50.00 desde su cuenta de cheques a una cuenta de ahorros
+  Escenario: 3 - Transferir dinero y verificar ambos saldos
+    Dado que inicio sesión con el cliente registrado
+    Cuando transfiere 50.00 desde su cuenta inicial a su cuenta de ahorros
     Entonces los saldos reflejan la transferencia de 50.00
 
-  Escenario: Pagar una factura y buscar la transacción por monto
+  Escenario: 4 - Pagar una factura y buscar la transacción por monto
+    Dado que inicio sesión con el cliente registrado
     Cuando paga una factura por 25.00
     Entonces el saldo de la cuenta pagadora disminuye por 25.00
     Y encuentra la transacción por el monto 25.00
 
-  Escenario: Rechazar una solicitud de préstamo que excede la capacidad del cliente
+  Escenario: 5 - Rechazar una solicitud de préstamo que excede la capacidad
+    Dado que inicio sesión con el cliente registrado
     Cuando solicita un préstamo de 100000.00 con pago inicial de 1.00
     Entonces la solicitud de préstamo es rechazada
