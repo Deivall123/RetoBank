@@ -54,7 +54,8 @@ public class ParaBankSteps {
     @Entonces("el usuario queda identificado en su sesión")
     public void customerIsIdentified() {
         String username = actor().recall("username");
-        assertTrue("El usuario generado debe ser único y no vacío", username != null && username.matches("qa_[a-f0-9]{12}"));
+        assertEquals("El actor debe conservar el usuario registrado",
+                SharedCustomerContext.customer().username(), username);
         assertTrue("El cliente debe quedar en el resumen de cuentas",
                 ParaBankUi.ACCOUNT_OVERVIEW.resolveFor(actor()).isVisible());
     }
