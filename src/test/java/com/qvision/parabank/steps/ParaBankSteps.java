@@ -5,8 +5,10 @@ import static org.junit.Assert.assertTrue;
 
 import com.qvision.parabank.questions.AccountBalance;
 import com.qvision.parabank.questions.DisplayedText;
+import com.qvision.parabank.context.SharedCustomerContext;
 import com.qvision.parabank.tasks.CreateSavingsAccount;
 import com.qvision.parabank.tasks.FindTransactionByAmount;
+import com.qvision.parabank.tasks.LoginExistingCustomer;
 import com.qvision.parabank.tasks.PayBill;
 import com.qvision.parabank.tasks.RegisterNewCustomer;
 import com.qvision.parabank.tasks.RequestLoan;
@@ -40,7 +42,13 @@ public class ParaBankSteps {
 
     @Dado("que un cliente nuevo está registrado")
     public void registerNewCustomer() {
+        SharedCustomerContext.clear();
         actor().attemptsTo(RegisterNewCustomer.withUniqueData());
+    }
+
+    @Dado("que inicio sesión con el cliente registrado")
+    public void loginWithRegisteredCustomer() {
+        actor().attemptsTo(LoginExistingCustomer.withRegisteredCustomer());
     }
 
     @Entonces("el usuario queda identificado en su sesión")
@@ -67,7 +75,7 @@ public class ParaBankSteps {
         assertMoney(destinationBefore.add(deposit), destinationAfter, "saldo de la cuenta de ahorros después del depósito");
     }
 
-    @Cuando("transfiere {word} desde su cuenta de cheques a una cuenta de ahorros")
+    @Cuando("transfiere {word} desde su cuenta inicial a su cuenta de ahorros")
     public void transferFunds(String amount) {
         actor().attemptsTo(TransferFunds.of(new BigDecimal(amount)));
     }

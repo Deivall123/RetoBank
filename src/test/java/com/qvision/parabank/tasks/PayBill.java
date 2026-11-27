@@ -26,14 +26,12 @@ public class PayBill implements Task {
     @Override
     public <T extends Actor> void performAs(T actor) {
         actor.attemptsTo(RequireFundingAccount.forCustomerOperations());
-        String account = actor.recall("sourceAccount") == null
-                ? null
-                : actor.recall("sourceAccount");
+        String account = actor.recall("initialAccountNumber");
         if (account == null) {
             account = com.qvision.parabank.questions.DisplayedText.of(ParaBankUi.FIRST_ACCOUNT_LINK).answeredBy(actor);
             actor.remember("sourceAccount", account);
         }
-        BigDecimal balanceBefore = AccountBalance.displayedIn(ParaBankUi.FIRST_ACCOUNT_BALANCE).answeredBy(actor);
+        BigDecimal balanceBefore = AccountBalance.displayedIn(ParaBankUi.accountBalance(account)).answeredBy(actor);
         actor.remember("billPaymentAccount", account);
         actor.remember("billPaymentBefore", balanceBefore);
         actor.remember("billPaymentAmount", amount);
@@ -49,6 +47,6 @@ public class PayBill implements Task {
                 Click.on(ParaBankUi.ACCOUNT_OVERVIEW_LINK),
                 WaitUntil.the(ParaBankUi.ACCOUNT_OVERVIEW, isVisible()).forNoMoreThan(10).seconds()
         );
-        actor.remember("billPaymentAfter", AccountBalance.displayedIn(ParaBankUi.FIRST_ACCOUNT_BALANCE).answeredBy(actor));
+        actor.remember("billPaymentAfter", AccountBalance.displayedIn(ParaBankUi.accountBalance(account)).answeredBy(actor));
     }
 }

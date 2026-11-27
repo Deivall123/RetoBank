@@ -1,6 +1,7 @@
 package com.qvision.parabank.tasks;
 
 import com.qvision.parabank.config.ParaBankUrl;
+import com.qvision.parabank.context.SharedCustomerContext;
 import com.qvision.parabank.data.CustomerData;
 import com.qvision.parabank.interactions.FillRegistrationForm;
 import com.qvision.parabank.questions.DisplayedText;
@@ -28,6 +29,7 @@ public class RegisterNewCustomer implements Task {
     public <T extends Actor> void performAs(T actor) {
         actor.remember("customer", customer);
         actor.remember("username", customer.username());
+        actor.remember("password", customer.password());
         actor.attemptsTo(
                 Open.url(ParaBankUrl.page("register.htm")),
                 WaitUntil.the(ParaBankUi.FIRST_NAME, isVisible()).forNoMoreThan(10).seconds(),
@@ -48,8 +50,11 @@ public class RegisterNewCustomer implements Task {
                 WaitUntil.the(ParaBankUi.ACCOUNT_OVERVIEW, isVisible()).forNoMoreThan(20).seconds()
         );
         var existingAccounts = ParaBankUi.ACCOUNT_LINKS.resolveAllFor(actor);
+        String initialAccountNumber = null;
         if (!existingAccounts.isEmpty()) {
-            actor.remember("initialAccountNumber", existingAccounts.get(0).getText().trim());
+            initialAccountNumber = existingAccounts.get(0).getText().trim();
+            actor.remember("initialAccountNumber", initialAccountNumber);
         }
+        SharedCustomerContext.storeCustomer(customer, initialAccountNumber);
     }
 }

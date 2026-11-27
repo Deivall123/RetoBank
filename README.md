@@ -23,16 +23,21 @@ solicitud de préstamo.
 Para validar solamente el flujo de registro, ejecute
 `mvn '-Dcucumber.filter.tags=@registro' test`.
 
-El registro es un escenario independiente. Cada uno de los cuatro escenarios
-bancarios ejecuta su propio registro desde `Antecedentes`, usando datos únicos
-para mantener aislamiento y evitar depender de la sesión de otro escenario.
-Ninguno requiere cuentas de prueba preexistentes con nombre conocido. El sitio
-de ParaBank es un entorno público de demostración, por lo que su disponibilidad
-y provisión de cuentas dependen del servicio externo. En la ejecución de
-referencia el registro fue exitoso, pero ParaBank no asignó una cuenta de origen
-al cliente nuevo; en ese caso las operaciones que requieren fondos fallan con un
-mensaje explícito de precondición. Use un entorno ParaBank que aprovisione
-cuentas al registrar clientes para ejecutar la suite completa.
+Los cinco escenarios están intencionalmente ordenados y comparten el mismo
+cliente: el escenario 1 lo registra una sola vez; los escenarios 2–5 inician
+sesión con ese usuario y contraseña. El contexto de ejecución conserva los
+datos entre los actores nuevos que Serenity crea para cada escenario, incluido
+el número de cuenta inicial cuando ParaBank lo asigna y el número de la cuenta
+de ahorros creada en el escenario 2. Ejecute la suite completa, en orden y sin
+paralelizar escenarios; los escenarios 2–5 dependen de los anteriores y no se
+deben lanzar individualmente.
+
+El sitio de ParaBank es un entorno público de demostración, por lo que su
+disponibilidad y provisión de cuentas dependen del servicio externo. En la
+ejecución de referencia el registro fue exitoso, pero ParaBank no asignó una
+cuenta de origen al cliente nuevo; en ese caso las operaciones que requieren
+fondos fallan con un mensaje explícito de precondición. Use un entorno ParaBank
+que aprovisione cuentas al registrar clientes para ejecutar la suite completa.
 
 ### Alternativa local con Docker
 
@@ -71,24 +76,25 @@ El navegador predeterminado es Chrome; las esperas del proyecto son explícitas.
 ```text
 src/test/java/com/qvision/parabank/
   config/          Configuración de URL
+  context/         Datos del cliente compartidos durante la ejecución secuencial
   data/            Datos únicos de cliente
   interactions/    Interacciones reutilizables para formularios
   questions/       Consultas de texto y saldo
   runners/         Suite Cucumber/Serenity
   steps/           Glue de los escenarios
-  tasks/           Tareas Screenplay por operación de negocio
+  tasks/           Tareas Screenplay, incluido login con el cliente registrado
   ui/              Targets y localizadores de ParaBank
 src/test/resources/features/
-  registro-cliente.feature       Escenario independiente de registro
-  operaciones-bancarias.feature  Escenarios bancarios con su propio registro
+  parabank.feature  Cinco escenarios secuenciales con un cliente compartido
 ```
 
-Los escenarios comparten datos entre tareas mediante la memoria del actor
-(`remember`/`recall`). Todos los cálculos de saldos usan `BigDecimal`; la
-automatización no utiliza pausas fijas. Si el resumen contiene una cuenta
-inicial, su número se conserva como `initialAccountNumber`; si no hay ninguna,
-el registro sigue siendo válido y las operaciones que la necesitan informan la
-precondición faltante.
+Cada escenario inicia un actor nuevo, por lo que `SharedCustomerContext` conserva
+los datos de registro a nivel de ejecución y `LoginExistingCustomer` los restaura
+en la memoria del actor (`remember`/`recall`) al comenzar los escenarios 2–5. Todos
+los cálculos de saldos usan `BigDecimal`; la automatización no utiliza pausas
+fijas. Si el resumen contiene una cuenta inicial, su número se conserva como
+`initialAccountNumber`; si no hay ninguna, el registro sigue siendo válido y las
+operaciones que la necesitan informan la precondición faltante.
 
 ## Reporte
 

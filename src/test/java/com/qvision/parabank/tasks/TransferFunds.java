@@ -23,11 +23,15 @@ public class TransferFunds implements Task {
 
     @Override
     public <T extends Actor> void performAs(T actor) {
-        actor.attemptsTo(CreateSavingsAccount.withOpeningDeposit(new BigDecimal("100.00")));
-        String sourceAccount = actor.recall("sourceAccount");
+        String sourceAccount = actor.recall("initialAccountNumber");
         String savingsAccount = actor.recall("savingsAccount");
-        BigDecimal sourceBefore = (BigDecimal) actor.recall("sourceBalanceAfter");
-        BigDecimal destinationBefore = (BigDecimal) actor.recall("destinationBalanceAfter");
+        if (sourceAccount == null || savingsAccount == null) {
+            throw new IllegalStateException(
+                    "La transferencia requiere las cuentas registradas en los escenarios 1 y 2; ejecute la suite en orden."
+            );
+        }
+        BigDecimal sourceBefore = AccountBalance.displayedIn(ParaBankUi.accountBalance(sourceAccount)).answeredBy(actor);
+        BigDecimal destinationBefore = AccountBalance.displayedIn(ParaBankUi.accountBalance(savingsAccount)).answeredBy(actor);
         if (amount.signum() <= 0) {
             throw new IllegalArgumentException("El monto de la transferencia debe ser mayor que cero.");
         }
@@ -45,7 +49,7 @@ public class TransferFunds implements Task {
                 Click.on(ParaBankUi.ACCOUNT_OVERVIEW_LINK),
                 WaitUntil.the(ParaBankUi.ACCOUNT_OVERVIEW, isVisible()).forNoMoreThan(10).seconds()
         );
-        actor.remember("transferSourceAfter", AccountBalance.displayedIn(ParaBankUi.FIRST_ACCOUNT_BALANCE).answeredBy(actor));
-        actor.remember("transferDestinationAfter", AccountBalance.displayedIn(ParaBankUi.SECOND_ACCOUNT_BALANCE).answeredBy(actor));
+        actor.remember("transferSourceAfter", AccountBalance.displayedIn(ParaBankUi.accountBalance(sourceAccount)).answeredBy(actor));
+        actor.remember("transferDestinationAfter", AccountBalance.displayedIn(ParaBankUi.accountBalance(savingsAccount)).answeredBy(actor));
     }
 }

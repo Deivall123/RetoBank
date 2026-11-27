@@ -3,6 +3,12 @@ package com.qvision.parabank.ui;
 import net.serenitybdd.screenplay.targets.Target;
 
 public final class ParaBankUi {
+    public static final Target LOGIN_USERNAME = Target.the("usuario del formulario de inicio de sesión")
+            .locatedBy("#loginPanel input[name='username']");
+    public static final Target LOGIN_PASSWORD = Target.the("contraseña del formulario de inicio de sesión")
+            .locatedBy("#loginPanel input[name='password']");
+    public static final Target LOGIN_BUTTON = Target.the("botón Log In")
+            .locatedBy("#loginPanel input[type='submit']");
     public static final Target REGISTER_LINK = Target.the("enlace Register")
             .locatedBy("#loginPanel a[href*='register.htm']");
     public static final Target FIRST_NAME = Target.the("campo nombre")
@@ -111,5 +117,11 @@ public final class ParaBankUi {
             .locatedBy("#loanRequestApproved, #loanRequestDenied");
 
     private ParaBankUi() {
+    }
+
+    public static Target accountBalance(String accountNumber) {
+        return Target.the("saldo de la cuenta " + accountNumber)
+                .locatedBy("//table[@id='accountTable']//tr[td[1]/a[normalize-space()='"
+                        + accountNumber + "']]/td[2]");
     }
 }
