@@ -25,7 +25,8 @@ Para validar solamente el flujo de registro, ejecute
 
 Los cinco escenarios están intencionalmente ordenados y comparten el mismo
 cliente: el escenario 1 lo registra una sola vez; los escenarios 2–5 inician
-sesión con ese usuario y contraseña. El contexto de ejecución conserva los
+sesión con ese usuario y contraseña. Cada login cierra una sesión previa y
+verifica la identidad mostrada antes de continuar. El contexto de ejecución conserva los
 datos entre los actores nuevos que Serenity crea para cada escenario, incluido
 el número de cuenta inicial cuando ParaBank lo asigna y el número de la cuenta
 de ahorros creada en el escenario 2. Ejecute la suite completa, en orden y sin

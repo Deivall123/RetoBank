@@ -39,6 +39,8 @@ public final class ParaBankUi {
             .locatedBy("#rightPanel p");
     public static final Target REGISTERED_WELCOME = Target.the("bienvenida del cliente registrado")
             .locatedBy("#rightPanel h1.title");
+    public static final Target LOGGED_IN_WELCOME = Target.the("identidad del cliente autenticado")
+            .locatedBy("#leftPanel p");
     public static final Target ACCOUNT_OVERVIEW = Target.the("tabla de cuentas")
             .locatedBy("#accountTable");
     public static final Target ACCOUNT_OVERVIEW_LINK = Target.the("enlace Accounts Overview")
