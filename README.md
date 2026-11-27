@@ -74,10 +74,11 @@ El navegador predeterminado es Chrome; las esperas del proyecto son explícitas.
 
 Para registrar el cliente con credenciales específicas, configure `PARABANK_USERNAME`
 y `PARABANK_PASSWORD` como variables de entorno en la configuración de ejecución
-de IntelliJ. Debe configurar ambas o ninguna: si no se configuran, se generan
-credenciales únicas como antes. Si ParaBank indica que el username ya existe, el
-escenario 1 inicia sesión con esas credenciales en vez de intentar registrarlo de
-nuevo. No escriba la contraseña en el código ni la confirme en Git.
+de IntelliJ. Ambas son obligatorias; si falta alguna, el escenario 1 se detiene
+antes de abrir el navegador para evitar usar credenciales generadas distintas.
+Si ParaBank indica que el username ya existe, el escenario 1 inicia sesión con
+esas credenciales en vez de intentar registrarlo de nuevo. No escriba la
+contraseña en el código ni la confirme en Git.
 
 ## Estructura
 

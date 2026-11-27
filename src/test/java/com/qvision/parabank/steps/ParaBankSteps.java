@@ -43,7 +43,7 @@ public class ParaBankSteps {
     @Dado("que un cliente nuevo está registrado")
     public void registerNewCustomer() {
         SharedCustomerContext.clear();
-        actor().attemptsTo(RegisterNewCustomer.withUniqueOrConfiguredData());
+        actor().attemptsTo(RegisterNewCustomer.withConfiguredCredentials());
     }
 
     @Dado("que inicio sesión con el cliente registrado")

@@ -14,15 +14,15 @@ public record CustomerData(
         String username,
         String password
 ) {
-    public static CustomerData uniqueOrConfigured() {
+    public static CustomerData fromEnvironment() {
         String token = UUID.randomUUID().toString().replace("-", "").substring(0, 12);
         String configuredUsername = System.getenv("PARABANK_USERNAME");
         String configuredPassword = System.getenv("PARABANK_PASSWORD");
         boolean hasUsername = configuredUsername != null && !configuredUsername.isBlank();
         boolean hasPassword = configuredPassword != null && !configuredPassword.isBlank();
-        if (hasUsername != hasPassword) {
+        if (!hasUsername || !hasPassword) {
             throw new IllegalStateException(
-                    "Configure ambas variables PARABANK_USERNAME y PARABANK_PASSWORD, o ninguna."
+                    "Configure PARABANK_USERNAME y PARABANK_PASSWORD en la ejecución de IntelliJ."
             );
         }
 
@@ -35,8 +35,8 @@ public record CustomerData(
                 "90210",
                 "5550100100",
                 String.format("%09d", Long.parseLong(token.substring(0, 9), 16) % 1_000_000_000L),
-                hasUsername ? configuredUsername.trim() : "qa_" + token,
-                hasPassword ? configuredPassword : "QaPass_" + token + "!"
+                configuredUsername.trim(),
+                configuredPassword
         );
     }
 
