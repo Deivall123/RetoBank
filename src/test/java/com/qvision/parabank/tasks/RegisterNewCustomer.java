@@ -21,8 +21,8 @@ public class RegisterNewCustomer implements Task {
         this.customer = customer;
     }
 
-    public static RegisterNewCustomer withUniqueData() {
-        return Tasks.instrumented(RegisterNewCustomer.class, CustomerData.unique());
+    public static RegisterNewCustomer withUniqueOrConfiguredData() {
+        return Tasks.instrumented(RegisterNewCustomer.class, CustomerData.uniqueOrConfigured());
     }
 
     @Override

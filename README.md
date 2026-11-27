@@ -71,6 +71,13 @@ También puede pasar la propiedad Maven (en PowerShell, entre comillas):
 `mvn '-Dparabank.base.url=https://mi-entorno/parabank' clean verify`.
 El navegador predeterminado es Chrome; las esperas del proyecto son explícitas.
 
+Para registrar el cliente con credenciales específicas, configure `PARABANK_USERNAME`
+y `PARABANK_PASSWORD` como variables de entorno en la configuración de ejecución
+de IntelliJ. Debe configurar ambas o ninguna: si no se configuran, se generan
+credenciales únicas como antes. No escriba la contraseña en el código ni la
+confirme en Git. Como el escenario 1 registra ese usuario, una segunda ejecución
+con el mismo username puede ser rechazada si ParaBank ya lo tiene registrado.
+
 ## Estructura
 
 ```text
